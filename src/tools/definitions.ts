@@ -107,6 +107,7 @@ export const toolDefinitions: ToolDefinition[] = [
         description: { type: 'string' },
         reviewers: { type: 'array', items: { type: 'string' }, description: 'Reviewer usernames' },
         close_source_branch: { type: 'boolean' },
+        draft: { type: 'boolean', description: 'Create as a draft' },
         attachments: ATTACHMENTS,
       },
       required: ['workspace', 'repository', 'title', 'source_branch', 'destination_branch'],
