@@ -74,11 +74,11 @@ export function isCreatePullRequestArgs(a: any): a is {
   workspace: string; repository: string; title: string;
   source_branch: string; destination_branch: string;
   description?: string; reviewers?: string[]; close_source_branch?: boolean;
-  attachments?: AttachmentInput[];
+  draft?: boolean; attachments?: AttachmentInput[];
 } {
   return repoScoped(a) && str(a.title) && str(a.source_branch) && str(a.destination_branch) &&
     optStr(a.description) && optStrArr(a.reviewers) && optBool(a.close_source_branch) &&
-    optAttachments(a.attachments);
+    optBool(a.draft) && optAttachments(a.attachments);
 }
 
 export function isUpdatePullRequestArgs(a: any): a is {

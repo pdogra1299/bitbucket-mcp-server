@@ -544,7 +544,7 @@ export class PullRequestHandlers {
     if (!isCreatePullRequestArgs(args)) {
       throw new McpError(ErrorCode.InvalidParams, 'Invalid arguments for create_pull_request');
     }
-    const { workspace, repository, title, source_branch, destination_branch, description, reviewers, close_source_branch, attachments } = args;
+    const { workspace, repository, title, source_branch, destination_branch, description, reviewers, close_source_branch, draft, attachments } = args;
 
     try {
       const finalDescription = await this.uploadAndEmbed(workspace, repository, description || '', attachments);
@@ -571,12 +571,14 @@ export class PullRequestHandlers {
           reviewers: reviewers?.map((r: string) => ({ username: r })) || [],
         };
       }
+      if (draft !== undefined) requestBody.draft = draft;
       const pr = await this.apiClient.makeRequest<any>('post', apiPath, requestBody);
       return jsonContent(
         compactObject({
           id: pr.id,
           version: pr.version,
           state: pr.state,
+          draft: pr.draft,
           web_url: this.apiClient.getIsServer()
             ? `${this.baseUrl}/projects/${workspace}/repos/${repository}/pull-requests/${pr.id}`
             : pr.links?.html?.href,
